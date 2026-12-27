@@ -30,6 +30,9 @@ public final class AppCoordinator: ObservableObject {
     @Published public var autoReconnect: Bool = true {
         didSet { UserDefaults.standard.set(autoReconnect, forKey: "autoReconnect") }
     }
+    @Published public var crashDetectionEnabled: Bool = false {
+        didSet { crashService.isEnabled = crashDetectionEnabled }
+    }
     @Published public var emergencyPhoneNumber: String = "" {
         didSet { UserDefaults.standard.set(emergencyPhoneNumber, forKey: "emergencyPhoneNumber") }
     }

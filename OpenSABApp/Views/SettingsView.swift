@@ -17,7 +17,7 @@ struct SettingsView: View {
                 Section("Audio & Safety") {
                     Toggle("Helmet Voice Cues (TTS)", isOn: $app.helmetSpeechEnabled)
                     Toggle("Auto-Reconnect", isOn: $app.autoReconnect)
-                    Toggle("Crash Detection SOS", isOn: $app.crashService.isEnabled)
+                    Toggle("Crash Detection SOS", isOn: $app.crashDetectionEnabled)
                     TextField("Emergency Phone Number", text: $app.emergencyPhoneNumber)
                         .keyboardType(.phonePad)
                 }

@@ -24,8 +24,9 @@ jobs:
 
       - name: Generate Xcode project with XcodeGen
         run: |
-          which xcodegen || brew install xcodegen
-          xcodegen generate
+          curl -sL "https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip" -o /tmp/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen-tool
+          /tmp/xcodegen-tool/xcodegen/bin/xcodegen generate
 
       - name: Build unsigned iOS app
         run: |
