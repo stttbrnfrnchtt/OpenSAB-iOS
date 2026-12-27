@@ -15,7 +15,12 @@ jobs:
 
       - name: Run OpenSABCore tests
         working-directory: Packages/OpenSABCore
-        run: swift test
+        run: |
+          set -o pipefail
+          if ! swift test 2>&1 | tee test.log; then
+            grep -E "error:|✘" test.log | head -n 15 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
 
       - name: Generate Xcode project with XcodeGen
         run: |
@@ -36,8 +41,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee xcodebuild.log; then
-            echo "=== XCODEBUILD ERRORS ==="
-            grep -n "error:" xcodebuild.log | head -n 40 || true
+            grep -n "error:" xcodebuild.log | head -n 15 | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
 

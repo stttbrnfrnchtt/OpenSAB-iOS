@@ -36,7 +36,15 @@ struct SabSessionTests {
         #expect(receipt.isSuccess)
 
         btu.emitFunctionNotification(Data([0x04]))
-        try await Task.sleep(nanoseconds: 50_000_000)
+        for _ in 0..<50 {
+            if collector.snapshot().contains(where: {
+                if case .buttonPressed(functionId: .select, _, _) = $0 { return true }
+                return false
+            }) {
+                break
+            }
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
         #expect(collector.snapshot().contains {
             if case .buttonPressed(functionId: .select, _, _) = $0 { return true }
             return false

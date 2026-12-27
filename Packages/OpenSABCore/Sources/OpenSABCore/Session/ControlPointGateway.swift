@@ -25,6 +25,8 @@ public actor ControlPointGateway {
     private let receiptTimeoutSeconds: TimeInterval
     private var transport: GattTransport?
     private var listenerTask: Task<Void, Never>?
+    private var expectedRequest: (commandId: CommandId, requestId: Int)?
+    private var bufferedReceipt: Receipt?
     private var pendingWaiter: (commandId: CommandId, requestId: Int, continuation: CheckedContinuation<Receipt?, Never>)?
     private var isDispatching = false
     private var queueWaiters: [CheckedContinuation<Void, Never>] = []
@@ -54,6 +56,8 @@ public actor ControlPointGateway {
         listenerTask?.cancel()
         listenerTask = nil
         transport = nil
+        expectedRequest = nil
+        bufferedReceipt = nil
         if let waiter = pendingWaiter {
             pendingWaiter = nil
             waiter.continuation.resume(returning: nil)
@@ -79,7 +83,14 @@ public actor ControlPointGateway {
             }
         }
         isDispatching = true
+        expectedRequest = (commandId, requestId)
+        bufferedReceipt = nil
+        var timeoutTask: Task<Void, Never>?
+
         defer {
+            timeoutTask?.cancel()
+            expectedRequest = nil
+            bufferedReceipt = nil
             isDispatching = false
             if !queueWaiters.isEmpty {
                 queueWaiters.removeFirst().resume()
@@ -90,28 +101,26 @@ public actor ControlPointGateway {
             throw ControlPointError.notStarted
         }
 
-        let receipt = try await withThrowingTaskGroup(of: Receipt?.self) { group in
-            group.addTask {
-                await withCheckedContinuation { continuation in
-                    Task { await self.registerWaiter(commandId: commandId, requestId: requestId, continuation: continuation) }
-                }
-            }
-            group.addTask {
-                try? await Task.sleep(nanoseconds: UInt64(self.receiptTimeoutSeconds * 1_000_000_000))
-                await self.timeoutWaiter(commandId: commandId, requestId: requestId)
-                return nil
-            }
+        try await transport.writeCharacteristic(
+            serviceUuid: SabGattUuids.serviceDataComm,
+            characteristicUuid: SabGattUuids.charDataCommControlPoint,
+            payload: payload,
+            withResponse: false
+        )
 
-            try await transport.writeCharacteristic(
-                serviceUuid: SabGattUuids.serviceDataComm,
-                characteristicUuid: SabGattUuids.charDataCommControlPoint,
-                payload: payload,
-                withResponse: false
-            )
-
-            let first = try await group.next() ?? nil
-            group.cancelAll()
-            return first
+        let receipt: Receipt?
+        if let early = bufferedReceipt {
+            bufferedReceipt = nil
+            receipt = early
+        } else {
+            let timeoutNs = UInt64(receiptTimeoutSeconds * 1_000_000_000)
+            timeoutTask = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: timeoutNs)
+                await self?.timeoutWaiter(commandId: commandId, requestId: requestId)
+            }
+            receipt = await withCheckedContinuation { continuation in
+                self.registerWaiter(commandId: commandId, requestId: requestId, continuation: continuation)
+            }
         }
 
         guard let receipt else {
@@ -124,6 +133,11 @@ public actor ControlPointGateway {
     }
 
     private func registerWaiter(commandId: CommandId, requestId: Int, continuation: CheckedContinuation<Receipt?, Never>) {
+        if let early = bufferedReceipt, early.commandId == commandId, early.requestId == requestId {
+            bufferedReceipt = nil
+            continuation.resume(returning: early)
+            return
+        }
         pendingWaiter = (commandId, requestId, continuation)
     }
 
@@ -138,6 +152,8 @@ public actor ControlPointGateway {
         if let waiter = pendingWaiter, waiter.commandId == receipt.commandId, waiter.requestId == receipt.requestId {
             pendingWaiter = nil
             waiter.continuation.resume(returning: receipt)
+        } else if let expected = expectedRequest, expected.commandId == receipt.commandId, expected.requestId == receipt.requestId {
+            bufferedReceipt = receipt
         }
     }
 }
