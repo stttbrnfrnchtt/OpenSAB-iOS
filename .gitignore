@@ -1,0 +1,7 @@
+.DS_Store
+.build/
+Packages/OpenSABCore/.build/
+build/
+DerivedData/
+*.ipa
+xcuserdata/

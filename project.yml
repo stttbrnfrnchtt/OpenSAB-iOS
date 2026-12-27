@@ -1,0 +1,30 @@
+name: OpenSAB
+options:
+  bundleIdPrefix: com.opensab
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+packages:
+  OpenSABCore:
+    path: Packages/OpenSABCore
+targets:
+  OpenSAB:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: OpenSABApp
+    info:
+      path: OpenSABApp/Info.plist
+    dependencies:
+      - package: OpenSABCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.opensab.ios
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: OpenSABApp/Info.plist

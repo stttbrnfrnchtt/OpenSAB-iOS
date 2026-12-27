@@ -1,0 +1,45 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-core:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run OpenSABCore tests
+        working-directory: Packages/OpenSABCore
+        run: swift test
+
+  build-ipa:
+    needs: test-core
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project OpenSAB.xcodeproj \
+            -scheme OpenSAB \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/OpenSAB.app Payload/
+          zip -r OpenSAB-unsigned.ipa Payload
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenSAB-unsigned-ipa
+          path: OpenSAB-unsigned.ipa

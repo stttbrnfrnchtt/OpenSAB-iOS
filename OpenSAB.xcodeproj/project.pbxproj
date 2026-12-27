@@ -1,0 +1,301 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* OpenSABApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* OpenSABApp.swift */; };
+		A10000010000000000000002 /* CoreBluetoothTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000002 /* CoreBluetoothTransport.swift */; };
+		A10000010000000000000003 /* KeychainSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000003 /* KeychainSessionStore.swift */; };
+		A10000010000000000000004 /* MapKitNavigationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000004 /* MapKitNavigationEngine.swift */; };
+		A10000010000000000000005 /* AppleMusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000005 /* AppleMusicController.swift */; };
+		A10000010000000000000006 /* HelmetSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000006 /* HelmetSpeechService.swift */; };
+		A10000010000000000000007 /* LocationRideService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000007 /* LocationRideService.swift */; };
+		A10000010000000000000008 /* CrashDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000008 /* CrashDetectionService.swift */; };
+		A10000010000000000000009 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000009 /* ContentView.swift */; };
+		A1000001000000000000000A /* BikeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001000000000000000A /* BikeDashboardView.swift */; };
+		A1000001000000000000000B /* ScannerSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001000000000000000B /* ScannerSheetView.swift */; };
+		A1000001000000000000000C /* NavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001000000000000000C /* NavigationView.swift */; };
+		A1000001000000000000000D /* RidesGarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001000000000000000D /* RidesGarageView.swift */; };
+		A1000001000000000000000E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001000000000000000E /* SettingsView.swift */; };
+		A1000001000000000000000F /* OpenSABCore in Frameworks */ = {isa = PBXBuildFile; productRef = P10000010000000000000002 /* OpenSABCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* OpenSABApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSABApp.swift; sourceTree = "<group>"; };
+		B10000010000000000000002 /* CoreBluetoothTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreBluetoothTransport.swift; sourceTree = "<group>"; };
+		B10000010000000000000003 /* KeychainSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStore.swift; sourceTree = "<group>"; };
+		B10000010000000000000004 /* MapKitNavigationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapKitNavigationEngine.swift; sourceTree = "<group>"; };
+		B10000010000000000000005 /* AppleMusicController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMusicController.swift; sourceTree = "<group>"; };
+		B10000010000000000000006 /* HelmetSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelmetSpeechService.swift; sourceTree = "<group>"; };
+		B10000010000000000000007 /* LocationRideService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationRideService.swift; sourceTree = "<group>"; };
+		B10000010000000000000008 /* CrashDetectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashDetectionService.swift; sourceTree = "<group>"; };
+		B10000010000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000A /* BikeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BikeDashboardView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000B /* ScannerSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerSheetView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000C /* NavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000D /* RidesGarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RidesGarageView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B1000001000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000010000000000000010 /* OpenSAB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenSAB.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000011 /* Packages/OpenSABCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Packages/OpenSABCore; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001000000000000000F /* OpenSABCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000010000000000000002 /* OpenSABApp */,
+				B10000010000000000000011 /* Packages/OpenSABCore */,
+				G10000010000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000010000000000000002 /* OpenSABApp */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* OpenSABApp.swift */,
+				B1000001000000000000000F /* Info.plist */,
+				G10000010000000000000003 /* Services */,
+				G10000010000000000000004 /* Views */,
+			);
+			path = OpenSABApp;
+			sourceTree = "<group>";
+		};
+		G10000010000000000000003 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000002 /* CoreBluetoothTransport.swift */,
+				B10000010000000000000003 /* KeychainSessionStore.swift */,
+				B10000010000000000000004 /* MapKitNavigationEngine.swift */,
+				B10000010000000000000005 /* AppleMusicController.swift */,
+				B10000010000000000000006 /* HelmetSpeechService.swift */,
+				B10000010000000000000007 /* LocationRideService.swift */,
+				B10000010000000000000008 /* CrashDetectionService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G10000010000000000000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000009 /* ContentView.swift */,
+				B1000001000000000000000A /* BikeDashboardView.swift */,
+				B1000001000000000000000B /* ScannerSheetView.swift */,
+				B1000001000000000000000C /* NavigationView.swift */,
+				B1000001000000000000000D /* RidesGarageView.swift */,
+				B1000001000000000000000E /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G10000010000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000010 /* OpenSAB.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T10000010000000000000001 /* OpenSAB */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000010000000000000002 /* Build configuration list for PBXNativeTarget "OpenSAB" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				F10000010000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenSAB;
+			packageProductDependencies = (
+				P10000010000000000000002 /* OpenSABCore */,
+			);
+			productName = OpenSAB;
+			productReference = B10000010000000000000010 /* OpenSAB.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		R10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					T10000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = C10000010000000000000001 /* Build configuration list for PBXProject "OpenSAB" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G10000010000000000000001;
+			packageReferences = (
+				P10000010000000000000001 /* XCLocalSwiftPackageReference "Packages/OpenSABCore" */,
+			);
+			productRefGroup = G10000010000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T10000010000000000000001 /* OpenSAB */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* OpenSABApp.swift in Sources */,
+				A10000010000000000000002 /* CoreBluetoothTransport.swift in Sources */,
+				A10000010000000000000003 /* KeychainSessionStore.swift in Sources */,
+				A10000010000000000000004 /* MapKitNavigationEngine.swift in Sources */,
+				A10000010000000000000005 /* AppleMusicController.swift in Sources */,
+				A10000010000000000000006 /* HelmetSpeechService.swift in Sources */,
+				A10000010000000000000007 /* LocationRideService.swift in Sources */,
+				A10000010000000000000008 /* CrashDetectionService.swift in Sources */,
+				A10000010000000000000009 /* ContentView.swift in Sources */,
+				A1000001000000000000000A /* BikeDashboardView.swift in Sources */,
+				A1000001000000000000000B /* ScannerSheetView.swift in Sources */,
+				A1000001000000000000000C /* NavigationView.swift in Sources */,
+				A1000001000000000000000D /* RidesGarageView.swift in Sources */,
+				A1000001000000000000000E /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D10000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D10000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = OpenSABApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.opensab.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D10000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = OpenSABApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.opensab.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C10000010000000000000001 /* Build configuration list for PBXProject "OpenSAB" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				D10000010000000000000001 /* Debug */,
+				D10000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000010000000000000002 /* Build configuration list for PBXNativeTarget "OpenSAB" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				D10000010000000000000003 /* Debug */,
+				D10000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		P10000010000000000000001 /* XCLocalSwiftPackageReference "Packages/OpenSABCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OpenSABCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P10000010000000000000002 /* OpenSABCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OpenSABCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = R10000010000000000000001 /* Project object */;
+}
