@@ -1,5 +1,6 @@
 import OpenSABCore
 import SwiftUI
+import UIKit
 
 struct BikeDashboardView: View {
     @ObservedObject var app: AppCoordinator
@@ -20,7 +21,7 @@ struct BikeDashboardView: View {
             }
             .navigationTitle("OpenSAB")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button(showLogs ? "Hide Logs" : "Logs") {
                         showLogs.toggle()
                     }
@@ -121,7 +122,7 @@ struct BikeDashboardView: View {
             }
         }
         .padding()
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func controlButton(title: String, systemImage: String, fn: FunctionId) -> some View {
@@ -152,7 +153,7 @@ struct BikeDashboardView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+        .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
     }
 
     private func sfSymbol(for category: ClusterMenuCategory) -> String {

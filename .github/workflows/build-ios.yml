@@ -19,12 +19,13 @@ jobs:
 
       - name: Generate Xcode project with XcodeGen
         run: |
-          brew install xcodegen
+          which xcodegen || brew install xcodegen
           xcodegen generate
 
       - name: Build unsigned iOS app
         run: |
-          xcodebuild \
+          set -o pipefail
+          if ! xcodebuild \
             -project OpenSAB.xcodeproj \
             -scheme OpenSAB \
             -configuration Release \
@@ -34,7 +35,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee xcodebuild.log; then
+            echo "=== XCODEBUILD ERRORS ==="
+            grep -n "error:" xcodebuild.log | head -n 40 || true
+            exit 1
+          fi
 
       - name: Package unsigned IPA
         run: |

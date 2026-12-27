@@ -53,13 +53,13 @@ struct ScannerSheetView: View {
             }
             .navigationTitle("Select Honda Scooter")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button("Close") {
                         app.scanner.stopScan()
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button(app.scanner.isScanning ? "Stop" : "Scan") {
                         if app.scanner.isScanning {
                             app.scanner.stopScan()
