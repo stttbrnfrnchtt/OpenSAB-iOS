@@ -17,6 +17,11 @@ jobs:
         working-directory: Packages/OpenSABCore
         run: swift test
 
+      - name: Generate Xcode project with XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
       - name: Build unsigned iOS app
         run: |
           xcodebuild \
@@ -24,6 +29,7 @@ jobs:
             -scheme OpenSAB \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \

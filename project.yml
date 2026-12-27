@@ -14,10 +14,11 @@ targets:
     deploymentTarget: "16.0"
     sources:
       - path: OpenSABApp
-    info:
-      path: OpenSABApp/Info.plist
+        excludes:
+          - Info.plist
     dependencies:
       - package: OpenSABCore
+    scheme: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.opensab.ios
